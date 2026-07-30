@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start Your Journey — Grow360</title>
+<meta name="description" content="Register your team for The 7 Labs simulation — a six-step onboarding to launch your leadership journey.">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+.wizard-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+  position: relative;
+  padding: 0 20px;
+}
+.wizard-progress::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  right: 40px;
+  height: 2px;
+  background: var(--light-grey);
+  z-index: 0;
+}
+.wizard-progress .step-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--light-grey);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  color: var(--body-grey);
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s;
+}
+.wizard-progress .step-dot.active {
+  background: var(--brand-gold);
+  border-color: var(--brand-gold);
+  color: var(--white);
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px rgba(200,150,90,0.2);
+}
+.wizard-progress .step-dot.done {
+  background: var(--deep-brown);
+  border-color: var(--deep-brown);
+  color: var(--brand-gold);
+}
+.wizard-card {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--brand-gold);
+  max-width: 700px;
+  margin: 0 auto;
+}
+.wizard-step { display: none; }
+.wizard-step.active { display: block; animation: fadeIn 0.35s; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.form-group { margin-bottom: 1.25rem; }
+.form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: var(--deep-brown);
+  font-size: 0.95rem;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--light-grey);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--white);
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: var(--brand-gold);
+  box-shadow: 0 0 0 3px rgba(200,150,90,0.15);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+.team-slot {
+  background: var(--cream);
+  border: 1px dashed var(--light-grey);
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+.team-slot .slot-label {
+  font-size: 0.8rem;
+  color: var(--gold-dark);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.team-slot .slot-remove {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  color: #c44;
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.wizard-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+  gap: 1rem;
+}
+.review-section {
+  background: var(--cream);
+  padding: 1.25rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  border-left: 3px solid var(--brand-gold);
+}
+.review-section h4 {
+  color: var(--deep-brown);
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+.review-section p {
+  margin: 0.2rem 0;
+  font-size: 0.9rem;
+  color: var(--body-grey);
+}
+.review-section p strong {
+  color: var(--deep-brown);
+  display: inline-block;
+  min-width: 100px;
+}
+.role-assignment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem;
+  background: var(--cream);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+.role-assignment .player-name {
+  font-weight: 600;
+  color: var(--deep-brown);
+}
+.price-highlight {
+  background: linear-gradient(135deg, var(--deep-brown) 0%, #1a1816 100%);
+  color: var(--white);
+  padding: 2rem;
+  border-radius: 6px;
+  text-align: center;
+  margin: 1.5rem 0;
+}
+.price-highlight .amount {
+  font-family: Georgia, serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--brand-gold);
+  margin: 0.5rem 0;
+}
+.price-highlight .label {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.info-note {
+  background: rgba(200,150,90,0.1);
+  border-left: 3px solid var(--brand-gold);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: var(--body-grey);
+  margin: 1rem 0;
+}
+.error {
+  color: #c44;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  display: none;
+}
+.error.visible { display: block; }
+</style>
+
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">GROW<span>360</span></a>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="founder.html">Founder's Word</a></li>
+      <li><a href="individual.html">Individual Hub</a></li>
+      <li><a href="corporate.html">Corporate Hub</a></li>
+      <li><a href="innova360.html">Innova360</a></li>
+      <li><a href="7labs.html" class="active">The 7 Labs</a></li>
+      <li><a href="assessment-center.html">Assessment Center</a></li>
+    </ul>
+  </div>
+</nav>
+<section class="hero" style="padding:3rem 2rem;">
+  <div class="hero-content">
+    <p class="hero-tag">Registration</p>
+    <h1>Join The 7 Labs&trade;</h1>
+    <div class="hero-divider"></div>
+    <p>Complete these six steps to launch your team's leadership transformation journey.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:2.5rem;">
+  <div class="section-inner">
+
+    <div class="wizard-progress">
+      <div class="step-dot active">1</div>
+      <div class="step-dot">2</div>
+      <div class="step-dot">3</div>
+      <div class="step-dot">4</div>
+      <div class="step-dot">5</div>
+      <div class="step-dot">6</div>
+    </div>
+
+    <div class="wizard-card">
+
+      <!-- STEP 1: ACCOUNT -->
+      <div class="wizard-step active" id="step-1">
+        <p style="font-size:0.85rem;color:var(--gold-dark);font-weight:600;letter-spacing:1px;text-transform:uppercase;">Step 1 of 6</p>
+        <h2 style="margin-top:0.25rem;">Create Your Account</h2>
+        <p style="color:var(--body-grey);margin-bottom:1.5rem;">Tell us a bit about yourself. You'll be the primary contact for your team.</p>
+
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="acc-name" required placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="acc-email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Organisation / School</label>
+          <input type="text" id="acc-org" placeholder="Optional">
+        </div>
+        <div class="form-group">
+          <label>Age Group *</label>
+          <select id="acc-age" required>
+            <option value="">Select your age group</option>
+            <option value="16-20">16-20</option>
+            <option value="21-25">21-25</option>
+            <option value="26-30">26-30</option>
+            <option value="31+">31+</option>
+          </select>
+        </div>
+        <div class="info-note">By continuing, you agree to participate in The 7 Labs&trade; simulation experience.</div>
+
+        <div class="wizard-nav">
+          <a href="7labs.html" class="btn btn-outline">Back to 7 Labs</a>
+          <button type="button" class="btn btn-primary" onclick="goToStep(2)">Next: Company Setup →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: COMPANY -->
+      <div class="wizard-step" id="step-2">
+        <p style="font-size:0.85rem;color:var(--gold-dark);font-weight:600;letter-spacing:1px;text-transform:uppercase;">Step 2 of 6</p>
+        <h2 style="margin-top:0.25rem;">Set Up Your Company</h2>
+        <p style="color:var(--body-grey);margin-bottom:1.5rem;">Every team runs a virtual company through the 7 Labs. Give yours an identity.</p>
+
+        <div class="form-group">
+          <label>Company Name *</label>
+          <input type="text" id="co-name" required placeholder="e.g. Nova Ventures">
+        </div>
+        <div class="form-group">
+          <label>Industry *</label>
+          <select id="co-industry" required>
+            <option value="">Select an industry</option>
+            <option>Technology</option>
+            <option>Healthcare</option>
+            <option>Education</option>
+            <option>Finance</option>
+            <option>Sustainability & Environment</option>
+            <option>Media & Entertainment</option>
+            <option>Retail & Consumer</option>
+            <option>Social Impact</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mission Statement</label>
+          <textarea id="co-mission" rows="3" placeholder="What does your company exist to do? (optional)"></textarea>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-outline" onclick="goToStep(1)">← Back</button>
+          <button type="button" class="btn btn-primary" onclick="goToStep(3)">Next: Add Team →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: TEAM -->
+      <div class="wizard-step" id="step-3">
+        <p style="font-size:0.85rem;color:var(--gold-dark);font-weight:600;letter-spacing:1px;text-transform:uppercase;">Step 3 of 6</p>
+        <h2 style="margin-top:0.25rem;">Add Your Team</h2>
+        <p style="color:var(--body-grey);margin-bottom:1rem;">The 7 Labs is played in teams of <strong>4 to 8 members</strong>. Add each teammate's name and email — they'll receive their reports after each Lab.</p>
+
+        <div class="info-note">Current team size: <strong id="team-count">4</strong> / 8 members</div>
+
+        <div id="team-list"></div>
+
+        <button type="button" class="btn btn-outline" onclick="addTeamMember()" style="width:100%;margin-top:0.5rem;">+ Add Team Member</button>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-outline" onclick="goToStep(2)">← Back</button>
+          <button type="button" class="btn btn-primary" onclick="goToStep(4)">Next: Assign Roles →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: ROLES -->
+      <div class="wizard-step" id="step-4">
+        <p style="font-size:0.85rem;color:var(--gold-dark);font-weight:600;letter-spacing:1px;text-transform:uppercase;">Step 4 of 6</p>
+        <h2 style="margin-top:0.25rem;">Assign Roles</h2>
+        <p style="color:var(--body-grey);margin-bottom:1rem;">Choose an executive role for each team member. Roles are held for the entire simulation.</p>
+
+        <div class="info-note"><strong>Note:</strong> Each role can only be assigned to one person. The CEO reviews and approves work at the end of each Lab.</div>
+
+        <div id="role-list"></div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-outline" onclick="goToStep(3)">← Back</button>
+          <button type="button" class="btn btn-primary" onclick="goToStep(5)">Next: Review →</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: REVIEW -->
+      <div class="wizard-step" id="step-5">
+        <p style="font-size:0.85rem;color:var(--gold-dark);font-weight:600;letter-spacing:1px;text-transform:uppercase;">Step 5 of 6</p>
+        <h2 style="margin-top:0.25rem;">Review Your Registration</h2>
+        <p style="color:var(--body-grey);margin-bottom:1.5rem;">Please review everything below. You can go back to any step to make changes.</p>
+
+        <div id="review-content"></div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-outline" onclick="goToStep(4)">← Back</button>
+          <button type="button" class="btn btn-primary" onclick="goToStep(6)">Confirm & Continue →</button>
+        </div>
+      </div>
+
+      <!-- STEP 6: PAYMENT -->
+      <div class="wizard-step" id="step-6">
+        <p style="font-size:0.85rem;color:var(--gold-dark);font-weight:600;letter-spacing:1px;text-transform:uppercase;">Step 6 of 6</p>
+        <h2 style="margin-top:0.25rem;">Complete Payment</h2>
+        <p style="color:var(--body-grey);margin-bottom:1rem;">You're one step away from launching your team's leadership journey. Complete payment to unlock Lab 1.</p>
+
+        <div class="price-highlight">
+          <p class="label">The 7 Labs&trade; Simulation Access</p>
+          <p class="amount">AED [Amount]</p>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;">One-time payment · Full 7-Lab access · All team members included</p>
+        </div>
+
+        <div class="info-note">
+          <strong>What happens next:</strong>
+          <ul style="margin:0.5rem 0 0 1.25rem;">
+            <li>You'll be redirected to secure payment</li>
+            <li>After payment, each team member receives a welcome email</li>
+            <li>Lab 1 becomes available immediately</li>
+            <li>Reports are emailed after each Lab is completed</li>
+          </ul>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-outline" onclick="goToStep(5)">← Back</button>
+          <button type="button" class="btn btn-primary" onclick="proceedToPayment()">Proceed to Payment →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+const state = {
+  currentStep: 1,
+  data: {
+    account: {},
+    company: {},
+    team: [],
+    roles: {}
+  }
+};
+
+const ROLES = [
+  { key: 'ceo', name: 'CEO', desc: 'Chief Executive Officer — team lead, final decision-maker' },
+  { key: 'strategy', name: 'Strategy Director', desc: 'Sets direction, tracks progress across labs' },
+  { key: 'operations', name: 'Operations Director', desc: 'Manages execution and coordination' },
+  { key: 'marketing', name: 'Marketing & Media Director', desc: 'Handles brand and communications' },
+  { key: 'innovation', name: 'Innovation Lead', desc: 'Drives creative problem-solving' },
+  { key: 'finance', name: 'Finance Lead', desc: 'Manages business modelling and financial judgment' },
+  { key: 'people', name: 'People Lead', desc: 'Focuses on team dynamics and emotional intelligence' },
+  { key: 'impact', name: 'Impact Lead', desc: 'Owns ethics, sustainability, and legacy planning' }
+];
+
+function goToStep(n) {
+  if (n < 1 || n > 6) return;
+
+  // Save current step data before moving forward
+  if (n > state.currentStep && !validateStep(state.currentStep)) return;
+
+  state.currentStep = n;
+
+  // Update progress dots
+  document.querySelectorAll('.step-dot').forEach((dot, i) => {
+    dot.classList.remove('active', 'done');
+    if (i + 1 < n) dot.classList.add('done');
+    else if (i + 1 === n) dot.classList.add('active');
+  });
+
+  // Show correct step
+  document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-' + n).classList.add('active');
+
+  // If entering step 4 (roles), rebuild role list based on team
+  if (n === 4) renderRoleAssignments();
+
+  // If entering step 5 (review), populate review section
+  if (n === 5) renderReview();
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function validateStep(n) {
+  clearErrors();
+  let valid = true;
+  const step = document.getElementById('step-' + n);
+  step.querySelectorAll('[required]').forEach(field => {
+    if (!field.value.trim()) {
+      showError(field, 'This field is required');
+      valid = false;
+    }
+  });
+
+  if (n === 1) {
+    const email = document.getElementById('acc-email');
+    if (email.value && !/^[^@]+@[^@]+\.[^@]+$/.test(email.value)) {
+      showError(email, 'Please enter a valid email');
+      valid = false;
+    }
+    if (valid) {
+      state.data.account = {
+        name: document.getElementById('acc-name').value,
+        email: document.getElementById('acc-email').value,
+        organisation: document.getElementById('acc-org').value,
+        ageGroup: document.getElementById('acc-age').value
+      };
+    }
+  }
+  if (n === 2 && valid) {
+    state.data.company = {
+      name: document.getElementById('co-name').value,
+      industry: document.getElementById('co-industry').value,
+      mission: document.getElementById('co-mission').value
+    };
+  }
+  if (n === 3) {
+    state.data.team = [];
+    const slots = document.querySelectorAll('#team-list .team-slot');
+    if (slots.length < 4) {
+      alert('Please add at least 4 team members (minimum team size).');
+      return false;
+    }
+    slots.forEach((slot, i) => {
+      const nameEl = slot.querySelector('input[data-field="name"]');
+      const emailEl = slot.querySelector('input[data-field="email"]');
+      if (!nameEl.value.trim() || !emailEl.value.trim()) {
+        showError(nameEl.value.trim() ? emailEl : nameEl, 'Required');
+        valid = false;
+      } else if (!/^[^@]+@[^@]+\.[^@]+$/.test(emailEl.value)) {
+        showError(emailEl, 'Invalid email');
+        valid = false;
+      } else {
+        state.data.team.push({ name: nameEl.value, email: emailEl.value });
+      }
+    });
+  }
+  if (n === 4 && valid) {
+    const assignments = {};
+    const usedRoles = new Set();
+    document.querySelectorAll('#role-list select').forEach((sel, i) => {
+      if (!sel.value) {
+        alert('Please assign a role to every team member.');
+        valid = false;
+      } else if (usedRoles.has(sel.value)) {
+        alert('Each role can only be assigned once. Please review your role selections.');
+        valid = false;
+      } else {
+        usedRoles.add(sel.value);
+        assignments[state.data.team[i].email] = sel.value;
+      }
+    });
+    if (valid) state.data.roles = assignments;
+  }
+  return valid;
+}
+
+function showError(field, message) {
+  const errEl = field.parentElement.querySelector('.error') || createError(field);
+  errEl.textContent = message;
+  errEl.classList.add('visible');
+  field.style.borderColor = '#c44';
+}
+function createError(field) {
+  const err = document.createElement('div');
+  err.className = 'error';
+  field.parentElement.appendChild(err);
+  return err;
+}
+function clearErrors() {
+  document.querySelectorAll('.error').forEach(e => e.classList.remove('visible'));
+  document.querySelectorAll('input, select, textarea').forEach(f => f.style.borderColor = '');
+}
+
+let teamCount = 0;
+function addTeamMember() {
+  if (teamCount >= 8) {
+    alert('Maximum team size is 8 members.');
+    return;
+  }
+  teamCount++;
+  const slot = document.createElement('div');
+  slot.className = 'team-slot';
+  slot.innerHTML = `
+    <button type="button" class="slot-remove" onclick="removeTeamMember(this)">×</button>
+    <div class="slot-label">Team Member #${teamCount}</div>
+    <div class="form-row">
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Full Name</label>
+        <input type="text" data-field="name" placeholder="Jane Doe" required>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Email</label>
+        <input type="email" data-field="email" placeholder="jane@example.com" required>
+      </div>
+    </div>
+  `;
+  document.getElementById('team-list').appendChild(slot);
+  updateTeamCount();
+}
+function removeTeamMember(btn) {
+  btn.closest('.team-slot').remove();
+  teamCount = document.querySelectorAll('#team-list .team-slot').length;
+  // Renumber slots
+  document.querySelectorAll('#team-list .team-slot .slot-label').forEach((label, i) => {
+    label.textContent = 'Team Member #' + (i + 1);
+  });
+  updateTeamCount();
+}
+function updateTeamCount() {
+  document.getElementById('team-count').textContent = teamCount;
+}
+
+function renderRoleAssignments() {
+  const list = document.getElementById('role-list');
+  list.innerHTML = '';
+  state.data.team.forEach((player, i) => {
+    const row = document.createElement('div');
+    row.className = 'role-assignment';
+    row.innerHTML = `
+      <div class="player-name">${escapeHtml(player.name)}</div>
+      <select required>
+        <option value="">-- Select role --</option>
+        ${ROLES.map(r => `<option value="${r.key}">${r.name}</option>`).join('')}
+      </select>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function renderReview() {
+  const container = document.getElementById('review-content');
+  const teamRows = state.data.team.map((p, i) => {
+    const roleKey = state.data.roles[p.email];
+    const roleName = ROLES.find(r => r.key === roleKey)?.name || '—';
+    return `<p><strong>${escapeHtml(p.name)}</strong> (${escapeHtml(p.email)}) — ${roleName}</p>`;
+  }).join('');
+  container.innerHTML = `
+    <div class="review-section">
+      <h4>Account</h4>
+      <p><strong>Name:</strong> ${escapeHtml(state.data.account.name)}</p>
+      <p><strong>Email:</strong> ${escapeHtml(state.data.account.email)}</p>
+      <p><strong>Organisation:</strong> ${escapeHtml(state.data.account.organisation || '—')}</p>
+      <p><strong>Age Group:</strong> ${escapeHtml(state.data.account.ageGroup)}</p>
+    </div>
+    <div class="review-section">
+      <h4>Company</h4>
+      <p><strong>Name:</strong> ${escapeHtml(state.data.company.name)}</p>
+      <p><strong>Industry:</strong> ${escapeHtml(state.data.company.industry)}</p>
+      <p><strong>Mission:</strong> ${escapeHtml(state.data.company.mission || '—')}</p>
+    </div>
+    <div class="review-section">
+      <h4>Team &amp; Roles (${state.data.team.length} members)</h4>
+      ${teamRows}
+    </div>
+  `;
+}
+
+function escapeHtml(s) {
+  if (!s) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+}
+
+function proceedToPayment() {
+  // In production: this would post the form data to your backend, save the registration,
+  // then redirect to the Stripe checkout URL for the 7 Labs game.
+  alert('In the live site, this button will redirect to your Stripe payment page. Registration data has been captured.');
+
+  // The 7 Labs payment now flows through the main 7labs.html page.
+  // This wizard is legacy and can be removed.
+  window.location.href = '7labs.html#get-started';
+}
+
+// Initialise: add 4 default team slots on load
+window.addEventListener('DOMContentLoaded', () => {
+  for (let i = 0; i < 4; i++) addTeamMember();
+});
+</script>
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <h4>GROW360</h4>
+      <p class="tagline" style="font-style:italic;">"Where people and potentials grow"</p>
+      <p style="margin-top:1rem;">Transforming leadership and organisational readiness through validated assessments, immersive simulation, and consultative expertise.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="individual.html">Individual Hub</a></li>
+        <li><a href="corporate.html">Corporate Hub</a></li>
+        <li><a href="innova360.html">Innova360</a></li>
+        <li><a href="7labs.html">The 7 Labs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="founder.html">Founder's Word</a></li>
+        <li><a href="assessment-center.html">Assessment Center</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>amal@grow360consultancy.com</p>
+      <p>www.grow360consultancy.com</p>
+      <p style="margin-top:1rem;">United Arab Emirates</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Grow360 Consultancy. All rights reserved.</p>
+    <p style="margin-top:0.5rem;font-size:0.8rem;">WHERE POTENTIAL BECOMES PROGRESS</p>
+  </div>
+</footer>
+</body>
+</html>
